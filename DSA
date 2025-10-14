@@ -21,7 +21,15 @@ local petTable = {
     ["Paradise Egg"] = { "Ostrich", "Peacock", "Capybara" },
     ["Dinosaur Egg"] = { "Raptor", "Triceratops", "Stegosaurus" },
     ["Primal Egg"] = { "Parasaurolophus", "Iguanodon", "Pachycephalosaurus" },
-    ["Zen Egg"] = { "Shiba Inu", "Nihonzaru", "Tanuki" }
+    ["Zen Egg"] = { "Shiba Inu", "Nihonzaru", "Tanuki" },
+    ["Common Summer Egg"] = { "Starfish", "Seagull", "Crab" },
+    ["Rare Summer Egg"] = { "Flamingo", "Toucan", "Sea Turtle", "Orangutan" },
+    ["Gourmet Egg"] = { "Bagel Bunny", "Pancake Mole", "Sushi Bear" }, 
+    ["Sprout Egg"] = { "Dairy Cow", "Jackalope", "Seedling" },
+    ["Enchanted Egg"] = { "Ladybug", "Pixie", "Imp" },
+    ["Fall Egg"] = { "Robin", "Badger", "Grizzly Bear" },
+    ["Jungle Egg"] = { "Tree Frog", "Hummingbird", "Iguana" },
+    ["Spooky Egg"] = { "Bat", "Bone Dog", "Spider" },
 }
 
 local espEnabled = true
@@ -147,14 +155,11 @@ local function flashEffect(button)
 end
 
 local function countdownAndRandomize(button)
-    for i = 10, 1, -1 do
-        button.Text = "🎲 Randomize in: " .. i
-        wait(1)
-    end
-    flashEffect(button)
-    randomizeNearbyEggs()
+    flashEffect(button)       -- optional visual feedback
+    randomizeNearbyEggs()     -- instantly randomize
     button.Text = "🎲 Randomize Pets"
 end
+
 
 -- Function to remove all ESP from eggs on exit
 local function removeAllEggESPs()
@@ -308,4 +313,3 @@ end)
 for _, egg in pairs(getPlayerGardenEggs(60)) do
     applyEggESP(egg, truePetMap[egg])
 end
-
